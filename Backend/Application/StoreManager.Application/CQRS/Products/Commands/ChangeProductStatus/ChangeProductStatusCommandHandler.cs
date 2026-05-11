@@ -22,13 +22,13 @@ namespace StoreManager.Application.CQRS.Products.Commands.ChangeProductStatus
                 .FirstOrDefaultAsync(p => p.Id == productId, cancellationToken);
 
             if (product == null)
-                throw new NotFoundException($"Product with ID {productId} not found.");
+                return Result<bool>.Failure($"Product with ID {productId} not found.", 404);
 
             if (product.IsDeleted)
-                throw new BadRequestException($"Product with ID {productId} is deleted.");
+                return Result<bool>.Failure($"Product with ID {productId} is deleted.", 400);
 
             if (product.Status == request.NewStatus)
-                throw new BadRequestException($"Product with ID {productId} already has status {request.NewStatus}.");
+                return Result<bool>.Failure($"Product with ID {productId} already has status {request.NewStatus}.", 400);
 
             product.UpdateStatus(request.NewStatus);
 

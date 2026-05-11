@@ -53,6 +53,6 @@ public class GetStatisticsQueryHandler(
             Users = allUsers
         };
 
-        return Result<StatisticsResponse>.Success(result);
+        return Result<StatisticsResponse>.Success(result, "Statistics retrieved successfully");
     }
 }

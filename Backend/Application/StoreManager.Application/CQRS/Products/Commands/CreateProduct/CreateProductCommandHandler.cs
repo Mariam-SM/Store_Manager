@@ -27,7 +27,7 @@ namespace StoreManager.Application.CQRS.Products.Commands.CreateProduct
      
             await _context.SaveChangesAsync(cancellationToken);
             var productDto = _mapper.Map<ProductResponseDto>(product);
-            return Result<ProductResponseDto>.Success(productDto);
+            return Result<ProductResponseDto>.Success(productDto, "Product created successfully");
         }
 
     }

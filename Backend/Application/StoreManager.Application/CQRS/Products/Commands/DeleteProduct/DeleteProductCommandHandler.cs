@@ -19,12 +19,12 @@ namespace StoreManager.Application.CQRS.Products.Commands.DeleteProduct
                 .FirstOrDefaultAsync(p => p.Id == productId, cancellationToken);
 
             if (product == null)
-                throw new NotFoundException($"Product with ID {productId} not found.");
+                return Result<bool>.Failure($"Product with ID {productId} not found.", 404);
 
             context.Products.Remove(product);
             await context.SaveChangesAsync(cancellationToken);
-            return Result<bool>.Success(true);
 
+            return Result<bool>.Success(true, "Product deleted successfully");
         }
     }
 }

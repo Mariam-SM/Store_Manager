@@ -18,10 +18,10 @@ namespace StoreManager.Application.CQRS.Products.Queries.GetProductById
             var product = await context.Products.FirstOrDefaultAsync(p => p.Id == productId, cancellationToken);
 
             if (product is null)
-                throw new NotFoundException($"Product with ID {productId} not found.");
+                return Result<ProductResponseDto>.Failure($"Product with ID {productId} not found.", 404);
 
             var productMapped = mapper.Map<ProductResponseDto>(product);
-            return Result<ProductResponseDto>.Success(productMapped);
+            return Result<ProductResponseDto>.Success(productMapped, "Product retrieved successfully");
         }
     }
 }

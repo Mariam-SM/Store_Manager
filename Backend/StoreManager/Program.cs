@@ -237,6 +237,7 @@ policy =>
 var app = builder.Build();
 
 app.UseMiddleware<GlobalExceptionMiddleware>();
+app.UseMiddleware<UpdateStatusCodeMiddleware>();
 
 #region Development Tools
 

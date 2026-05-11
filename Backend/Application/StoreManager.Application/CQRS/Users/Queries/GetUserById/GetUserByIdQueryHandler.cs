@@ -24,7 +24,7 @@ namespace StoreManager.Application.CQRS.Users.Queries.GetUserById
             var user = await _userManager.FindByIdAsync(request.UserId);
 
             if (user is null)
-                throw new NotFoundException($"User with id '{request.UserId}' not found.");
+                return Result<UserResponse>.Failure($"User with id '{request.UserId}' not found.", 404);
 
             var roles = await _userManager.GetRolesAsync(user);
 
@@ -36,7 +36,7 @@ namespace StoreManager.Application.CQRS.Users.Queries.GetUserById
                 Roles = roles.ToList(),
                 IsActive = user.IsActive,
                 CreatedAt = user.CreatedAt
-            });
+            }, "User retrieved successfully");
         }
     }
 }

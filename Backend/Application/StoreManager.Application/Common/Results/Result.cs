@@ -21,5 +21,8 @@ namespace StoreManager.Application.Common.Results
 
         public static Result<T> Success(T value, string message = "")
             => new(true, value, message, 200);
+
+        public static Result<T> Failure(string message , int statusCode)
+            => new(false, default, message, statusCode);
     }
 }

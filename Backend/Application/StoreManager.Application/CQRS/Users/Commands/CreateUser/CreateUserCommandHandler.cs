@@ -31,14 +31,14 @@ namespace StoreManager.Application.CQRS.Users.Commands.CreateUser
             // check if user with the same email already exists
             var existingUser = await _userManager.FindByEmailAsync(request.Contract.Email);
             if (existingUser != null)
-                throw new BadRequestException($"User with email '{request.Contract.Email}' already exists.");
+                return Result<UserResponse>.Failure($"User with email '{request.Contract.Email}' already exists.", 400);
 
             // check if all roles exist
             foreach (var roleName in request.Contract.Roles)
             {
                 var roleExists = await _roleManager.RoleExistsAsync(roleName);
                 if (!roleExists)
-                    throw new NotFoundException($"Role '{roleName}' does not exist.");
+                    return Result<UserResponse>.Failure($"Role '{roleName}' does not exist.", 403);
             }
 
             // create new user
@@ -55,7 +55,7 @@ namespace StoreManager.Application.CQRS.Users.Commands.CreateUser
             if (!result.Succeeded)
             {
                 var errors = string.Join(", ", result.Errors.Select(e => e.Description));
-                throw new BadRequestException($"Failed to create user: {errors}");
+                return Result<UserResponse>.Failure($"Failed to create user. Errors: {errors}", 400);
             }
 
             // assign all roles to user
@@ -64,7 +64,7 @@ namespace StoreManager.Application.CQRS.Users.Commands.CreateUser
             var userResponse = _mapper.Map<UserResponse>(user);
             userResponse.Roles = request.Contract.Roles;
 
-            return Result<UserResponse>.Success(userResponse);
+            return Result<UserResponse>.Success(userResponse, "User created successfully");
         }
     }
 }

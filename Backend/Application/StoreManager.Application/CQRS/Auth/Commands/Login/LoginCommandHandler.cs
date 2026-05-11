@@ -34,16 +34,16 @@ namespace StoreManager.Application.Auth.Commands.Login
             // 1. Check user
             var user = await _userManager.FindByEmailAsync(request.Contract.Email);
             if (user is null)
-                throw new BadRequestException("Invalid credentials.");
+                return Result<LoginResponse>.Failure("Invalid credentials.", 401);
 
             // 2. Check active
             if (!user.IsActive)
-                throw new ForbiddenException("Account is inactive.");
+                return Result<LoginResponse>.Failure("Account is inactive.", 401);
 
             // 3. Check password
             var isValid = await _userManager.CheckPasswordAsync(user, request.Contract.Password);
             if (!isValid)
-                throw new BadRequestException("Invalid credentials.");
+                return Result<LoginResponse>.Failure("Invalid credentials.", 401);
 
             // 4. Get roles & claims
             var roles = await _userManager.GetRolesAsync(user);
