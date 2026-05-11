@@ -1,0 +1,80 @@
+<div class="flex flex-col gap-10">
+
+  <!-- Products -->
+  <section>
+    <h3 class="text-xs font-semibold text-slate-400 uppercase tracking-widest mb-4">Products</h3>
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 items-start">
+
+      <!-- Cards -->
+      <div class="grid grid-cols-2 gap-4">
+        @if (loading()) {
+          @for (i of [1,2,3,4]; track i) {
+            <div class="bg-slate-800 rounded-xl border border-slate-700 h-24 animate-pulse"></div>
+          }
+        } @else {
+          <app-statistics-card label="Total Products" [value]="statistics()?.products?.total        ?? 0" />
+          <app-statistics-card label="Available"      [value]="statistics()?.products?.available    ?? 0" accent="green" />
+          <app-statistics-card label="Out of Stock"   [value]="statistics()?.products?.outOfStock   ?? 0" accent="amber" />
+          <app-statistics-card label="Discontinued"   [value]="statistics()?.products?.discontinued ?? 0" accent="red" />
+        }
+      </div>
+
+      <!-- Chart -->
+      <div [class.invisible]="loading()">
+        <app-statistics-chart
+          [available]   ="statistics()?.products?.available    ?? 0"
+          [outOfStock]  ="statistics()?.products?.outOfStock   ?? 0"
+          [discontinued]="statistics()?.products?.discontinued ?? 0" />
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Divider -->
+  <div class="border-t border-slate-800"></div>
+
+  <!-- Users -->
+  <section>
+    <h3 class="text-xs font-semibold text-slate-400 uppercase tracking-widest mb-4">Users</h3>
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 items-start">
+
+      <!-- Cards -->
+      <div class="grid grid-cols-3 gap-4">
+        @if (loading()) {
+          @for (i of [1,2,3]; track i) {
+            <div class="bg-slate-800 rounded-xl border border-slate-700 h-24 animate-pulse"></div>
+          }
+        } @else {
+          <app-statistics-card label="Total Users" [value]="statistics()?.users?.total    ?? 0" />
+          <app-statistics-card label="Active"      [value]="statistics()?.users?.active   ?? 0" accent="green" />
+          <app-statistics-card label="Inactive"    [value]="statistics()?.users?.inactive ?? 0" accent="red" />
+        }
+      </div>
+
+      <!-- Chart -->
+      <div [class.invisible]="loading()">
+        <app-statistics-chart
+          [totalUsers]="statistics()?.users?.total    ?? 0"
+          [active]    ="statistics()?.users?.active   ?? 0"
+          [inactive]  ="statistics()?.users?.inactive ?? 0" />
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Divider -->
+  <div class="border-t border-slate-800"></div>
+
+  <!-- Status Changes -->
+  <section>
+    <h3 class="text-xs font-semibold text-slate-400 uppercase tracking-widest mb-4">Status Changes</h3>
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+      @if (loading()) {
+        <div class="bg-slate-800 rounded-xl border border-slate-700 h-24 animate-pulse"></div>
+      } @else {
+        <app-statistics-card label="Total Status Changes" [value]="statistics()?.statusChanges?.total ?? 0" accent="blue" />
+      }
+    </div>
+  </section>
+
+</div>

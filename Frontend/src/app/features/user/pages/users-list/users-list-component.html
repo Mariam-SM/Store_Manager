@@ -1,0 +1,97 @@
+<div class="p-8">
+
+  <!-- Header -->
+  <div class="flex justify-between items-center mb-6">
+    <h1 class="text-2xl font-bold text-slate-900">Users List</h1>
+  </div>
+
+  <!-- Filter Panel -->
+  <app-user-filter (filtersChanged)="OnFilterChange($event)" />
+
+  <!-- Loading -->
+  @if (loading()) {
+    <div class="text-center text-slate-500 mt-6">
+        Loading Users...
+    </div>
+  } 
+    <!-- Table -->
+    @if (!loading()) {  
+    <div class="bg-white ring-1 ring-slate-200 shadow-xl rounded-3xl overflow-hidden mt-4">
+      <table class="min-w-full text-sm text-left">
+        <thead class="bg-slate-100 text-xs uppercase text-slate-500">
+          <tr>
+            <th class="px-6 py-3">Full Name</th>
+            <th class="px-6 py-3">Email</th>
+            <th class="px-6 py-3">Roles</th>
+            <th class="px-6 py-3">Is Active</th>
+            <th class="px-6 py-3">Created At</th>
+            <th class="px-6 py-3">Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (user of users(); track user.email) {
+            <tr class="border-b border-slate-200 hover:bg-slate-100 transition-colors">
+              <td class="px-6 py-4 font-medium text-slate-900">{{ user.fullName }}</td>
+              <td class="px-6 py-4 text-slate-600">{{ user.email }}</td>
+              <td class="px-6 py-4 text-slate-600">{{ user.roles.join(', ') }}</td>
+              <!-- Is Ative : True with color and Is Active:False with diff color -->
+              <td class="px-6 py-4">
+                @if (user.isActive) {
+                  <span class="bg-green-100 text-green-800 px-2 py-1 rounded-full text-xs font-medium">
+                    Active
+                  </span>
+                } @else {
+                  <span class="bg-red-100 text-red-800 px-2 py-1 rounded-full text-xs font-medium">
+                    Inactive
+                  </span>
+                }
+              </td>
+              <td class="px-6 py-4 text-slate-600">{{ user.createdAt | date:'short' }}</td>
+
+              <!-- Actions -->
+              <td class="px-6 py-4">
+                <button
+                  [routerLink]="['/user', user.userId, 'view']"
+                  class="bg-cyan-500 hover:bg-cyan-600 text-slate-950 px-3 py-1 rounded-lg text-xs font-medium transition-colors">
+                  View
+                </button>
+              </td>
+
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+    
+    @if (totalCount() > 0) {
+      <div class="flex justify-end mt-4">
+        <app-pagination
+          [totalCount]="totalCount()"
+          [currentPage]="pageIndex()"
+          (pageChange)="loadUsers($event)" />
+      </div>
+    }
+  }
+
+    <!-- Empty State -->
+    @if (!loading() && users().length === 0) {
+      <div class="text-center text-slate-500 mt-10">
+        No users found.
+      </div>
+    }   
+
+      <!-- Bottom Buttons -->
+  <div class="flex gap-3 mt-5">
+    <button
+      routerLink="add-user"
+      class="bg-blue-500 hover:bg-blue-600 text-white px-4 py-2 rounded-lg text-sm font-medium transition-colors">
+      + Create User
+    </button>
+    </div>
+</div>
+
+
+
+
+
+

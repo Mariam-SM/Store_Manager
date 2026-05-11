@@ -1,0 +1,114 @@
+<div class="p-8">
+
+  <!-- Header -->
+  <div class="flex justify-between items-center mb-6">
+    <h1 class="text-2xl font-bold text-slate-900">Products List</h1>
+  </div>
+
+  <!-- Filter Panel -->
+  <app-product-filter (filtersChanged)="onFiltersChanged($event)" />
+
+  <!-- Loading -->
+  @if (loading()) {
+    <div class="text-center text-slate-500 mt-6">
+      Loading products...
+    </div>
+  }
+
+  <!-- Table -->
+  @if (!loading()) {
+    <div class="bg-white ring-1 ring-slate-200 shadow-xl rounded-3xl overflow-hidden mt-4">
+      <table class="min-w-full text-sm text-left">
+        <thead class="bg-slate-100 text-xs uppercase text-slate-500">
+          <tr>
+            <th class="px-6 py-3">Name</th>
+            <th class="px-6 py-3">Price</th>
+            <th class="px-6 py-3">Quantity</th>
+            <th class="px-6 py-3">Status</th>
+            <th class="px-6 py-3">Created At</th>
+            <th class="px-6 py-3">Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (product of products(); track product.productId) {
+            <tr class="border-b border-slate-200 hover:bg-slate-100 transition-colors">
+              <td class="px-6 py-4 font-medium text-slate-900">{{ product.name }}</td>
+              <td class="px-6 py-4 text-slate-600" dir="ltr">{{ product.price | number:'1.2-2' }} EGP</td>
+
+              <td class="px-6 py-4 text-slate-600">{{ product.quantity }}</td>
+
+              <!-- Status Dropdown -->
+              <td class="px-6 py-4">
+                <div class="relative">
+                  <select
+                      [ngModel]="product.status"
+                      (ngModelChange)="onChangeStatus(product, $event)"
+                      class="w-full rounded-2xl border border-slate-300 bg-white text-slate-900 px-3 py-2 pr-8 text-sm focus:outline-none focus:ring-2 focus:ring-cyan-500/30 focus:border-cyan-400 transition appearance-none cursor-pointer">
+                      @for (s of statuses; track s.value) {
+                        <option [ngValue]="s.value">{{ s.label }}</option>
+                      }
+                    </select>
+                  <!-- Dropdown Arrow -->
+                  <div class="absolute inset-y-0 right-0 flex items-center px-2 pointer-events-none">
+                    <svg class="h-4 w-4 text-slate-500" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+                    </svg>
+                  </div>
+                </div>
+              </td>
+
+              <td class="px-6 py-4 text-slate-600">{{ product.createdAt | date:'short' }}</td>
+
+              <!-- Actions -->
+              <td class="px-6 py-4">
+                <button
+                  [routerLink]="['/products', product.productId, 'view']"
+                  class="bg-cyan-500 hover:bg-cyan-600 text-slate-950 px-3 py-1 rounded-lg text-xs font-medium transition-colors">
+                  View
+                </button>
+              </td>
+
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+
+    @if (totalCount() > 0) {
+      <div class="flex justify-end mt-4">
+        <app-pagination
+          [totalCount]="totalCount()"
+          [currentPage]="pageIndex()"
+          (pageChange)="loadProducts($event)" />
+      </div>
+    }
+  }
+
+  <!-- Empty State -->
+  @if (!loading() && products().length === 0) {
+    <div class="text-center text-slate-500 mt-6">
+      No products found
+    </div>
+  }
+
+  <!-- Bottom Buttons -->
+  <div class="flex gap-3 mt-5">
+    <button
+      routerLink="add-product"
+      class="bg-blue-500 hover:bg-blue-600 text-white px-4 py-2 rounded-lg text-sm font-medium transition-colors">
+      + Add Product
+    </button>
+    <button
+      routerLink="/product-status-history"
+      class="bg-slate-200 hover:bg-slate-200 text-slate-600 px-4 py-2 rounded-lg text-sm font-medium transition-colors">
+      View Status History
+    </button>
+    
+  </div>
+
+
+</div>
+
+
+
+

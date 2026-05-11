@@ -1,0 +1,134 @@
+<div class="p-8">
+  <h1 class="text-2xl font-bold text-slate-900 mb-6">Product Status History</h1>
+
+  <!-- Filter Form -->
+  <form [formGroup]="filterForm" (ngSubmit)="onSearch()"
+        class="bg-slate-100 ring-1 ring-slate-200 rounded-3xl shadow-xl p-6 mb-6 grid grid-cols-1 md:grid-cols-3 gap-4">
+
+    <div>
+      <label class="block text-xs uppercase tracking-[0.16em] text-slate-500 font-semibold mb-2">Product Name</label>
+      <input type="text" formControlName="productName"
+             placeholder="Search by name..."
+             class="w-full rounded-2xl border border-slate-300 bg-white text-slate-900 placeholder-slate-500 px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-cyan-500/30 focus:border-cyan-400 transition" />
+    </div>
+
+    <div>
+      <label class="block text-xs uppercase tracking-[0.16em] text-slate-500 font-semibold mb-2">Old Status</label>
+      <div class="relative">
+        <select formControlName="oldStatus"
+                class="w-full rounded-2xl border border-slate-300 bg-white text-slate-900 px-4 py-3 pr-10 text-sm focus:outline-none focus:ring-2 focus:ring-cyan-500/30 focus:border-cyan-400 transition appearance-none cursor-pointer">
+          <option [ngValue]="null">Any</option>
+          @for (s of statuses; track s.value) {
+            <option [ngValue]="s.value">{{ s.label }}</option>
+          }
+        </select>
+        <!-- Dropdown Arrow -->
+        <div class="absolute inset-y-0 right-0 flex items-center px-2 pointer-events-none">
+          <svg class="h-4 w-4 text-slate-500" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+          </svg>
+        </div>
+      </div>
+    </div>
+
+    <div>
+      <label class="block text-xs uppercase tracking-[0.16em] text-slate-500 font-semibold mb-2">New Status</label>
+      <div class="relative">
+        <select formControlName="newStatus"
+                class="w-full rounded-2xl border border-slate-300 bg-white text-slate-900 px-4 py-3 pr-10 text-sm focus:outline-none focus:ring-2 focus:ring-cyan-500/30 focus:border-cyan-400 transition appearance-none cursor-pointer">
+          <option [ngValue]="null">Any</option>
+          @for (s of statuses; track s.value) {
+            <option [ngValue]="s.value">{{ s.label }}</option>
+          }
+        </select>
+        <!-- Dropdown Arrow -->
+        <div class="absolute inset-y-0 right-0 flex items-center px-2 pointer-events-none">
+          <svg class="h-4 w-4 text-slate-500" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+          </svg>
+        </div>
+      </div>
+    </div>
+
+    <div>
+      <label class="block text-xs uppercase tracking-[0.16em] text-slate-500 font-semibold mb-2">From Date</label>
+      <input type="date" formControlName="fromDate"
+             class="w-full rounded-2xl border border-slate-300 bg-white text-slate-900 px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-cyan-500/30 focus:border-cyan-400 transition" />
+    </div>
+
+    <div>
+      <label class="block text-xs uppercase tracking-[0.16em] text-slate-500 font-semibold mb-2">To Date</label>
+      <input type="date" formControlName="toDate"
+             class="w-full rounded-2xl border border-slate-300 bg-white text-slate-900 px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-cyan-500/30 focus:border-cyan-400 transition" />
+    </div>
+
+    <div class="flex items-end gap-3">
+      <button type="submit"
+              class="w-full bg-cyan-500 hover:bg-cyan-600 text-slate-950 px-5 py-3 rounded-2xl text-sm font-semibold transition-colors">
+        Search
+      </button>
+      <button type="button" (click)="onReset()"
+              class="w-full bg-slate-100 hover:bg-slate-200 text-slate-600 px-5 py-3 rounded-2xl text-sm font-semibold transition-colors">
+        Reset
+      </button>
+    </div>
+  </form>
+
+  <!-- Loading -->
+  @if (loading()) {
+    <div class="text-center text-slate-500 py-10">Loading...</div>
+  }
+
+  <!-- Grid -->
+  @if (!loading() && histories().length > 0) {
+    <div class="bg-white ring-1 ring-slate-200 rounded-3xl shadow-xl overflow-x-auto">
+      <table class="min-w-full text-sm text-slate-600">
+        <thead class="bg-slate-100 text-xs uppercase text-slate-500">
+          <tr>
+            <th class="px-4 py-3 text-left">Product</th>
+            <th class="px-4 py-3 text-left">Old Status</th>
+            <th class="px-4 py-3 text-left">New Status</th>
+            <th class="px-4 py-3 text-left">Changed By</th>
+            <th class="px-4 py-3 text-left">Changed At</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-slate-200">
+          @for (row of histories(); track row.productId + row.createdAt) {
+            <tr class="hover:bg-slate-100 transition-colors">
+              <td class="px-4 py-3 font-medium text-slate-900">{{ row.productName }}</td>
+              <td class="px-4 py-3">
+                <span class="px-2 py-1 rounded-full text-xs font-semibold bg-slate-100 text-slate-500">
+                  {{ row.oldStatus | productStatus }}
+                </span>
+              </td>
+              <td class="px-4 py-3">
+                <span class="px-2 py-1 rounded-full text-xs font-semibold bg-cyan-500/10 text-cyan-300">
+                  {{ row.newStatus | productStatus }}
+                </span>
+              </td>
+              <td class="px-4 py-3 text-slate-600">{{ row.createdBy }}</td>
+              <td class="px-4 py-3 text-slate-600">{{ row.createdAt | date:'medium' }}</td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+    <div class="mt-6">
+        <app-pagination
+          [totalCount]="totalCount()"
+          [currentPage]="pageIndex()"
+          [pageSize]="10"
+          (pageChange)="loadHistories($event)">
+        </app-pagination>
+    </div>
+  }
+
+  <!-- Empty -->
+  @if (!loading() && histories().length === 0) {
+    <div class="text-center text-slate-500 py-10">No history records found.</div>
+  }
+</div>
+
+
+
+

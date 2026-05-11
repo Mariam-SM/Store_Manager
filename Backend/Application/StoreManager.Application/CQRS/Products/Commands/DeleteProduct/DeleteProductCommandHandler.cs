@@ -1,0 +1,30 @@
+﻿using AutoMapper;
+using MediatR;
+using Microsoft.EntityFrameworkCore;
+using StoreManager.Application.Common.Exceptions;
+using StoreManager.Application.Common.Results;
+using System;
+using System.Collections.Generic;
+using System.Text;
+
+namespace StoreManager.Application.CQRS.Products.Commands.DeleteProduct
+{
+    public class DeleteProductCommandHandler (IApplicationDbContext context)
+        : IRequestHandler<DeleteProductCommand, Result<bool>>
+    {
+        public async Task<Result<bool>> Handle(DeleteProductCommand request, CancellationToken cancellationToken)
+        {
+            var productId = request.Id;
+            var product = await context.Products
+                .FirstOrDefaultAsync(p => p.Id == productId, cancellationToken);
+
+            if (product == null)
+                throw new NotFoundException($"Product with ID {productId} not found.");
+
+            context.Products.Remove(product);
+            await context.SaveChangesAsync(cancellationToken);
+            return Result<bool>.Success(true);
+
+        }
+    }
+}

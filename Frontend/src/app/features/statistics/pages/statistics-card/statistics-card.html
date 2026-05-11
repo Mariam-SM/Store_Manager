@@ -1,0 +1,13 @@
+<div class="bg-white ring-1 ring-slate-200 shadow-sm rounded-3xl px-5 py-4 flex flex-col gap-2">
+  <span class="text-sm text-slate-500">{{ label() }}</span>
+  <span class="text-3xl font-semibold" [ngClass]="{
+    'text-slate-900' : accent() === 'default',
+    'text-green-600': accent() === 'green',
+    'text-amber-600': accent() === 'amber',
+    'text-red-600'  : accent() === 'red',
+    'text-cyan-600' : accent() === 'blue'
+  }">{{ value() | number }}</span>
+</div>
+
+
+

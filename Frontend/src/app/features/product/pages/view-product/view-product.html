@@ -1,0 +1,131 @@
+<div class="p-8 max-w-3xl mx-auto">
+
+  <!-- Loading -->
+  @if (loading()) {
+    <div class="text-center text-slate-500 mt-6">
+      Loading product...
+    </div>
+  }
+
+  @if (!loading() && product()) {
+
+    <!-- Header -->
+    <div class="flex justify-between items-center mb-6">
+      <h1 class="text-2xl font-bold text-slate-900">Product Details</h1>
+      <button
+        (click)="goBack()"
+        class="text-sm text-slate-700 bg-slate-100 border border-slate-200 rounded-lg px-3 py-2 hover:bg-slate-200 hover:text-slate-900 transition-colors">
+        ← Back to Products
+      </button>
+    </div>
+
+    <!-- Details Card -->
+    <div class="bg-white ring-1 ring-slate-200 shadow-xl rounded-3xl p-6 space-y-4">
+
+      <div class="flex justify-between border-b border-slate-200 pb-3">
+        <span class="text-sm text-slate-500 font-medium">Name</span>
+        <span class="text-sm text-slate-900 font-semibold">{{ product()!.name }}</span>
+      </div>
+
+      <div class="flex justify-between border-b border-slate-200 pb-3">
+        <span class="text-sm text-slate-500 font-medium">Description</span>
+        <span class="text-sm text-slate-900">{{ product()!.description || '—' }}</span>
+      </div>
+
+      <div class="flex justify-between border-b border-slate-200 pb-3">
+        <span class="text-sm text-slate-500 font-medium">Price</span>
+        <span class="text-sm text-slate-900">{{ product()!.price | currency:'EGP' }}</span>
+      </div>
+
+      <div class="flex justify-between border-b border-slate-200 pb-3">
+        <span class="text-sm text-slate-500 font-medium">Quantity</span>
+        <span class="text-sm text-slate-600">{{ product()!.quantity }}</span>
+      </div>
+
+      <!-- Status + Dropdown -->
+      <div class="flex justify-between border-b border-slate-200 pb-3 items-center">
+        <span class="text-sm text-slate-500 font-medium">Status</span>
+
+        <div class="relative">
+          <select
+              [ngModel]="product()!.status"
+              (ngModelChange)="onChangeStatus(product()!, $event)"
+              class="rounded-2xl border border-slate-300 bg-white text-slate-900 px-4 py-2 pr-8 text-sm focus:outline-none focus:ring-2 focus:ring-cyan-500/30 focus:border-cyan-400 transition appearance-none cursor-pointer">
+              @for (s of statuses; track s.value) {
+                <option [ngValue]="s.value">{{ s.label }}</option>
+              }
+            </select>
+          <!-- Dropdown Arrow -->
+          <div class="absolute inset-y-0 right-0 flex items-center px-2 pointer-events-none">
+            <svg class="h-4 w-4 text-slate-500" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+            </svg>
+          </div>
+        </div>
+      </div>
+
+      <div class="flex justify-between">
+        <span class="text-sm text-slate-500 font-medium">Created At</span>
+        <span class="text-sm text-slate-600">{{ product()!.createdAt | date:'medium' }}</span>
+      </div>
+
+    </div>
+
+    <!-- Actions -->
+    <!-- @if (canDelete()) { -->
+    <div class="flex gap-3 mt-6">
+      <button *appHasClaim="'products:delete'"
+        (click)="onDelete()"
+        class="bg-red-700 hover:bg-red-600 text-white px-4 py-2 rounded-lg text-sm font-medium transition-colors">
+        Delete Product
+      </button>   
+    </div>
+  <!-- } -->
+
+    <!-- Status History Section -->
+  <div *appHasClaim="'productsHistories:view'">
+    @if (statusHistory().length > 0) {
+      <div class="mt-8">
+        <h2 class="text-lg font-semibold text-slate-600 mb-3">Status History</h2>
+        <div class="bg-white ring-1 ring-slate-200 shadow-xl rounded-3xl overflow-hidden">
+          <table class="min-w-full text-sm text-slate-600">
+            <thead class="bg-slate-100 text-xs uppercase text-slate-500">
+              <tr>
+                <th class="px-4 py-3 text-left">From</th>
+                <th class="px-4 py-3 text-left">To</th>
+                <th class="px-4 py-3 text-left">Changed By</th>
+                <th class="px-4 py-3 text-left">Date</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-200">
+              @for (row of statusHistory(); track row.productId + row.createdAt) {
+                <tr class="hover:bg-slate-100 transition-colors">
+                  
+                  <td class="px-4 py-3">
+                    <span class="px-2 py-1 rounded-full text-xs font-semibold bg-slate-100 text-slate-500">
+                      {{ row.oldStatus | productStatus }}
+                    </span>
+                  </td>
+                  <td class="px-4 py-3">
+                    <span class="px-2 py-1 rounded-full text-xs font-semibold bg-cyan-500/10 text-cyan-300">
+                      {{ row.newStatus | productStatus }}
+                    </span>
+                  </td>
+                  <td class="px-4 py-3 text-slate-600">{{ row.createdBy }}</td>
+                  <td class="px-4 py-3 text-slate-600">{{ row.createdAt | date:'medium' }}</td>
+                </tr>
+              }
+            </tbody>
+          </table>
+        </div>
+      </div>
+    }
+  </div>
+
+  }
+
+</div>
+
+
+
+

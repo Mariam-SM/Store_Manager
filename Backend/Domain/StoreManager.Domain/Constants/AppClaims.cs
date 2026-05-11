@@ -1,0 +1,22 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Text;
+
+namespace StoreManager.Domain.Constants
+{
+    public static class AppClaims
+    {
+        public const string ProductsView = "products:view";
+        public const string ProductsCreate = "products:create";
+        public const string ProductsDelete = "products:delete";
+        public const string ProductsChangeStatus = "products:change-status";
+
+        public const string ProductsStatusHistories = "productsHistories:view";
+
+
+        public const string UsersView = "users:view";
+        public const string UsersCreate = "users:create";
+
+        public const string StatisticsView = "statistics:view";
+    }
+}

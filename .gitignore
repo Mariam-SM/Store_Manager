@@ -1,0 +1,19 @@
+# Backend (.NET)
+bin/
+obj/
+.vs/
+
+# Frontend (Angular)
+node_modules/
+.angular/
+dist/
+out-tsc/
+
+# logs
+*.log
+
+# .vs
+
+# system files
+.DS_Store
+Thumbs.db

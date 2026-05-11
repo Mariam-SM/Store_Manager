@@ -1,0 +1,31 @@
+<div class="flex items-center gap-2">
+
+  <button
+    (click)="goTo(currentPage() - 1)"
+    [disabled]="currentPage() === 1"
+    class="px-3 py-1.5 text-sm border border-slate-300 rounded-lg disabled:opacity-40 disabled:cursor-not-allowed bg-white text-slate-600 hover:bg-slate-100 transition-colors">
+    Previous
+  </button>
+
+  @for (page of pages(); track page) {
+    <button
+      (click)="goTo(page)"
+      [ngClass]="page === currentPage()
+        ? 'px-3 py-1.5 text-sm bg-cyan-500 text-slate-950 rounded-lg'
+        : 'px-3 py-1.5 text-sm border border-slate-300 rounded-lg bg-white text-slate-600 hover:bg-slate-100 transition-colors'">
+      {{ page }}
+    </button>
+  }
+
+  <button
+    (click)="goTo(currentPage() + 1)"
+    [disabled]="currentPage() === totalPages()"
+    class="px-3 py-1.5 text-sm border border-slate-300 rounded-lg disabled:opacity-40 disabled:cursor-not-allowed bg-white text-slate-600 hover:bg-slate-100 transition-colors">
+    Next
+  </button>
+
+</div>
+
+
+
+

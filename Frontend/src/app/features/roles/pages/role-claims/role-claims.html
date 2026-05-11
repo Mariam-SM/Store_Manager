@@ -1,0 +1,118 @@
+<!-- <div class="min-h-screen bg-slate-100 p-6">
+
+  <!-- Header -->
+  <div class="mb-6 flex items-center gap-4">
+    <button (click)="goBack()"
+            class="flex items-center gap-2 text-slate-700 bg-slate-100 border border-slate-200 rounded-lg px-3 py-2 hover:bg-slate-200 hover:text-slate-900 transition-colors">
+      <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none"
+           viewBox="0 0 24 24" stroke="currentColor">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+              d="M15 19l-7-7 7-7" />
+      </svg>
+      Back to Roles
+    </button>
+  </div>
+
+  <!-- Role Info Card -->
+  <div class="bg-slate-100 ring-1 ring-slate-200 rounded-3xl shadow-xl p-6 mb-6">
+    @if (role()) {
+      <div class="flex items-center gap-4">
+        <div class="bg-slate-100 text-slate-500 rounded-full p-3">
+          <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none"
+               viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                  d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955
+                     11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824
+                     10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133
+                     -2.052-.382-3.016z" />
+          </svg>
+        </div>
+        <div>
+          <h1 class="text-2xl font-bold text-slate-900">{{ role()!.roleName }}</h1>
+          <p class="text-sm text-slate-500 mt-1">ID: {{ role()!.roleId }}</p>
+        </div>
+      </div>
+    } @else {
+      <div class="flex items-center gap-4">
+        <div class="bg-slate-100 rounded-full p-3">
+          <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-slate-500"
+               fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                  d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955
+                     11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824
+                     10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133
+                     -2.052-.382-3.016z" />
+          </svg>
+        </div>
+        <div>
+          <h1 class="text-2xl font-bold text-slate-900">Role Details</h1>
+          <p class="text-sm text-slate-500 mt-1">ID: {{ roleId }}</p>
+        </div>
+      </div>
+    }
+  </div>
+
+  <!-- Claims Section -->
+  <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6">
+    <h2 class="text-lg font-semibold text-slate-900 mb-4">Permissions & Claims</h2>
+
+    @if (loading()) {
+      <div class="flex justify-center py-10">
+        <svg class="animate-spin h-8 w-8 text-indigo-500"
+             xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+          <circle class="opacity-25" cx="12" cy="12" r="10"
+                  stroke="currentColor" stroke-width="4"/>
+          <path class="opacity-75" fill="currentColor"
+                d="M4 12a8 8 0 018-8v8z"/>
+        </svg>
+      </div>
+
+    } @else if (claims().length === 0) {
+      <div class="text-center py-10 text-slate-500">
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-12 w-12 mx-auto mb-3"
+             fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
+                d="M9 17v-2a4 4 0 014-4h0a4 4 0 014 4v2M9 7a3 3 0 110
+                   6 3 3 0 010-6z" />
+        </svg>
+        <p class="text-sm">No claims assigned to this role</p>
+      </div>
+
+    } @else {
+      <div class="overflow-x-auto">
+        <table class="w-full text-sm text-left">
+          <thead>
+            <tr class="border-b border-slate-200">
+              <th class="pb-3 text-slate-500 font-medium w-8">#</th>
+              <th class="pb-3 text-slate-500 font-medium">Type</th>
+              <th class="pb-3 text-slate-500 font-medium">Permission</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (claim of claims(); track claim.value; let i = $index) {
+              <tr class="border-b border-gray-50 hover:bg-slate-100 transition-colors">
+                <td class="py-3 text-slate-500">{{ i + 1 }}</td>
+                <td class="py-3">
+                  <span class="bg-indigo-50 text-indigo-600 text-xs font-medium
+                               px-2.5 py-1 rounded-full">
+                    {{ claim.type }}
+                  </span>
+                </td>
+                <td class="py-3 text-slate-600 font-mono">{{ claim.value }}</td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+
+      <p class="text-xs text-slate-500 mt-4">
+        Total: {{ claims().length }} permission(s)
+      </p>
+    }
+  </div>
+
+
+
+
+
+

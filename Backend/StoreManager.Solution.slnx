@@ -1,0 +1,16 @@
+<Solution>
+  <Folder Name="/APIs/">
+    <Project Path="APIs/StoreManager.APIs/StoreManager.APIs.Controllers.csproj" />
+    <Project Path="StoreManager/StoreManager.APIs.csproj" />
+  </Folder>
+  <Folder Name="/Application/">
+    <Project Path="Application/StoreManager.Application/StoreManager.Application.csproj" />
+  </Folder>
+  <Folder Name="/Domain/">
+    <Project Path="Domain/StoreManager.Domain/StoreManager.Domain.csproj" />
+  </Folder>
+  <Folder Name="/Infrastructure/">
+    <Project Path="Infrastructure/StoreManager.Infrastructure/StoreManager.Infrastructure.csproj" Id="a0a1e934-d7e2-49dd-87f5-f94f3499a10e" />
+  </Folder>
+  <Project Path="Shared/Shared.csproj" Id="c7020d98-bbee-4640-94eb-d88b41224365" />
+</Solution>
