@@ -222,13 +222,17 @@ builder.Services.AddAuthorization(options =>
 #region Allow for Frontend Project
 builder.Services.AddCors(options =>
 {
-options.AddPolicy("AllowFrontend",
-policy =>
-{
-    policy.WithOrigins("http://localhost:4200")
-          .AllowAnyHeader()
-          .AllowAnyMethod();
-});
+    options.AddPolicy("AllowFrontend",
+    policy =>
+    {
+        policy.WithOrigins(
+                "http://localhost:4200",
+                "http://192.168.1.14:4200",
+                "http://192.168.1.14"
+              )
+              .AllowAnyHeader()
+              .AllowAnyMethod();
+    });
 });
 
 #endregion
@@ -241,16 +245,24 @@ app.UseMiddleware<UpdateStatusCodeMiddleware>();
 
 #region Development Tools
 
-if (app.Environment.IsDevelopment())
+//if (app.Environment.IsDevelopment())
+//{
+//    app.MapOpenApi();
+//    app.MapScalarApiReference(options =>
+//    {
+//        options.Title = "StoreManager API";
+//        options.Theme = ScalarTheme.DeepSpace;
+//        options.AddPreferredSecuritySchemes(JwtBearerDefaults.AuthenticationScheme);
+//    });
+//}
+
+app.MapOpenApi();
+app.MapScalarApiReference(options =>
 {
-    app.MapOpenApi();
-    app.MapScalarApiReference(options =>
-    {
-        options.Title = "StoreManager API";
-        options.Theme = ScalarTheme.DeepSpace;
-        options.AddPreferredSecuritySchemes(JwtBearerDefaults.AuthenticationScheme);
-    });
-}
+    options.Title = "StoreManager API";
+    options.Theme = ScalarTheme.DeepSpace;
+    options.AddPreferredSecuritySchemes(JwtBearerDefaults.AuthenticationScheme);
+});
 
 #endregion
 
@@ -281,7 +293,7 @@ app.Use(async (ctx, next) =>
 
 app.UseCors("AllowFrontend");
 
-app.UseHttpsRedirection();
+//app.UseHttpsRedirection();
 
 
 app.Use(async (ctx, next) =>
